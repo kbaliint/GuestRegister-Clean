@@ -36,4 +36,4 @@ Az e-mail-küldés és a kártyaolvasás a demóban ki van kapcsolva.
 
 ## Verzió
 
-A szakdolgozathoz tartozó demó a `develop` ágon található.
+A szakdolgozathoz tartozó demó a `main` ágon található.
