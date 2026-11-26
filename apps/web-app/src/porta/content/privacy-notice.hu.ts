@@ -1,3 +1,4 @@
+
 export interface PrivacyTableRow {
   label: string;
   value: string;
@@ -20,36 +21,36 @@ const sharedRows: PrivacyTableRow[] = [
   {
     label: "A személyes adatokhoz hozzáférő személyek:",
     value:
-      "Adatkezelőnél a QA (Quality Assurance) osztály meghatározott munkatársai, valamint az adatkezelő létesítményébe történő beléptetést végző személyek (portaszolgálat).",
+      "A bemutatóalkalmazásban az adminisztrátori és portaszolgálati szerepkörrel rendelkező tesztfelhasználók.",
   },
   {
     label: "A személyes adatok kezelésének időtartama:",
     value:
-      "Az érintettek személyes adatait adatkezelő az adatkezelőre irányadó szabvány szerint elvárt 3 évig kezeli.",
+      "A bemutatóban kizárólag fiktív tesztadatok szerepelnek. Az adatok a demókörnyezet visszaállításakor törölhetők.",
   },
   {
     label: "Az adatkezelő jogos érdeke:",
     value:
-      "Az adatkezelőt élelmiszerbiztonsági szabványmegfelelőségi kötelezettség terheli, mely előírja, hogy a létesítménybe belépők azonosításához szükséges személyes adatait – minőségbiztosítási és élelmezésegészségügyi okokból – 3 évig tárolja.",
+      "A bemutató célja a látogatóregisztráció, a beléptetés és az adatok kezeléséhez kapcsolódó alkalmazásfunkciók szemléltetése. Ez nem valós adatkezelési jogalap megjelölése.",
   },
   {
     label: "Adatfeldolgozók igénybevétele:",
     value:
-      "Az adatkezelő a létesítménybe történő beléptetést végző portaszolgálat, a Securitas Kft. (cégjegyzékszám: 01 09 721946, cím: 1146 Budapest, Hermina út 17. 9. emelet) beléptetést végző munkatársa.",
+      "A bemutatóalkalmazás nem vesz igénybe valós, külső portaszolgálati vagy adatfeldolgozó szervezetet.",
   },
   {
     label: "Harmadik országba történő adattovábbítás:",
     value:
-      "Az adatkezelő nem továbbítja a kezelt természetes személy adatait harmadik országba.",
+      "A bemutató nem szemléltet harmadik országba történő adattovábbítást. A demókörnyezet kizárólag fiktív tesztadatok használatára szolgál.",
   },
 ];
 
 export const privacyNoticeHu = {
   title:
-    "Adatkezelési tájékoztató a NISSIN Foods Magyarország Kft. létesítményébe belépő természetes személy adatainak kezeléséről",
+    "Adatkezelési tájékoztató – DEMÓ (nem valódi adatkezelési dokumentum)",
   introductions: [
-    "Jelen adatkezelési tájékoztató a Nissin Foods Magyarországi Kft. (a továbbiakban mint „adatkezelő” vagy „munkáltató”), létesítményébe belépő külsős személyek, külsős munkavállalók, állásinterjúra vagy egyéb megbeszélésre érkező személyek (a továbbiakban együttesen: „látogató(k)”, vagy „érintett(ek)”) adatainak kezeléséről szól.",
-    "Jelen adatkezelési tájékoztató a látogatók adatkezelő létesítményébe történő belépéséhez szükséges, a belépéskor kért nélkülözhetetlen adatokkal kapcsolatos adatkezelési tevékenységekre vonatkozik.",
+    "Ez a tájékoztató kizárólag a GuestRegister látogatóregisztrációs alkalmazás működésének bemutatására készült. A megnevezett szervezet fiktív, a dokumentum nem minősül valódi adatkezelési tájékoztatónak.",
+    "A bemutató során a látogatóregisztrációhoz, a beléptetéshez, a nyilatkozatok elfogadásához és az elektronikus aláíráshoz kapcsolódó funkciók kizárólag kitalált tesztadatokkal szemléltethetők.",
   ],
   sections: [
     {
@@ -58,62 +59,65 @@ export const privacyNoticeHu = {
       rows: [
         sharedRows[0],
         {
-          label: "A kezelt személyes adatok köre:",
-          value: "A látogató természetes személy",
-          bullets: ["neve", "aláíró pad-en megadott aláírása"],
+          label: "A kezelt adatok köre:",
+          value: "Fiktív látogatói tesztadatok",
+          bullets: [
+            "a látogató neve",
+            "a bemutató során rögzített elektronikus aláírás",
+          ],
         },
         {
           label: "Adatkezelés célja:",
           value:
-            "Az adatkezelő létesítményébe belépő személyek személyes adatainak rögzítése az adatkezelő szabványmegfelelésének biztosítása, valamint annak érték és vagyontárgyainak védelme érdekében.",
+            "A látogató regisztrációjának, a belépési folyamatnak, a belépőkártya kiadásának és az alkalmazás dokumentumkezelési funkcióinak bemutatása.",
         },
         {
           label: "Az adatkezelés jogalapja:",
           value:
-            "Az adatkezelő jogos érdeke (GDPR 6. cikk (1) bekezdés f) pont).",
+            "A dokumentum fiktív demóadatokat ismertet, ezért nem határoz meg valós adatkezelési jogalapot.",
         },
         ...sharedRows.slice(1),
       ],
     },
     {
-      title: "Fertőző betegségekre vonatkozó adatkezelés",
+      title: "Fertőző betegségekre vonatkozó adatkezelés – demó",
       rows: [
         sharedRows[0],
         {
-          label: "A kezelt személyes adatok köre:",
+          label: "A kezelt adatok köre:",
           value:
-            "A látogató természetes személy fertőző betegségre vonatkozó adatok.",
+            "Kizárólag kitalált tesztadatok az alkalmazás nyilatkozatkezelési funkciójának szemléltetésére.",
         },
         {
           label: "Adatkezelés célja:",
           value:
-            "Az adatkezelő létesítményébe belépő személyek fertőző betegségekre vonatkozó egészségügyi személyes adatainak rögzítése az adatkezelő szabványmegfelelésének és az élelmiszeregészségügyi előírásoknak biztosítása érdekében.",
+            "Az egészségügyi témájú nyilatkozatok megjelenítésének, elfogadásának és dokumentálásának technikai bemutatása, valódi egészségügyi adatok kezelése nélkül.",
         },
         {
           label: "Az adatkezelés jogalapja:",
           value:
-            "Az adatkezelő jogos érdeke (GDPR 6. cikk (1) bekezdés f) pont), figyelemmel a GDPR 9. cikk (2) bekezdés i) pontjában foglaltakra.",
+            "A demó nem végez valós egészségügyi adatkezelést, és nem jelöl meg tényleges GDPR-jogalapot.",
         },
         {
           label: "A személyes adatokhoz hozzáférő személyek:",
           value:
-            "Adatkezelőnél a QA (Quality Assurance) osztály meghatározott munkatársai, valamint az adatkezelő létesítményébe történő beléptetést végző személyek (portaszolgálat). Esetleges fertőző betegségek kitörése esetén az adatok átadásra kerülhetnek a fertőzést felszámoló nemzeti hatóságok részére.",
+            "A demókörnyezet megfelelő jogosultságú tesztfelhasználói. Valódi egészségügyi személyes adatokat a bemutatóban nem szabad rögzíteni.",
         },
         ...sharedRows.slice(2),
       ],
     },
   ] satisfies PrivacyTableSection[],
-  rightsIntro: "Az érintettnek joga van:",
+  rightsIntro: "Tájékoztatás a demó használatáról:",
   rights: [
-    "kérelmezni adatkezelőtől az érintettre vonatkozó személyes adatokhoz való hozzáférést, azok helyesbítését vagy kezelésének korlátozását, törlését és tiltakozni az ilyen személyes adatok kezelése ellen;",
-    "a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (postacím: 1530 Budapest, Pf.: 5.) panaszt benyújtani;",
-    "jogai megsértésének vélelmezése esetén a lakóhelye szerinti illetékes törvényszékhez fordulni;",
-    "az adatkezelő adatvédelmi tisztviselőjétől bővebb tájékoztatást kérni az adatkezelésről.",
+    "A bemutatóalkalmazásban kizárólag fiktív látogatói adatokat használj.",
+    "A demókörnyezetben megjelenő nyilatkozatok és adatkezelési szövegek kizárólag szemléltetési célt szolgálnak.",
+    "Valódi személyes vagy egészségügyi adatokat ne adj meg a bemutató során.",
+    "Valós adatkezelés esetén külön, a tényleges körülményeknek megfelelő adatkezelési tájékoztató szükséges.",
   ],
   closing: [
-    "Az adatkezelésre vonatkozó bővebb tájékoztatást az adatkezelő adatvédelmi tisztviselője adhat.",
-    "Az adatvédelmi tisztviselő minden esetben köteles egy hónapon belül elbírálni az érintettől beérkező tájékoztatási vagy jogérvényesítési kérelmet, és az elbírálásról vagy a kérelem alapján végrehajtott tevékenységekről tájékoztatni.",
-    "Az adatvédelmi tisztviselő személye a Black Cell Magyarország Kft. (postacím: 1064 Budapest Vörösmarty utca 67. IV. em. 2., e-mail: dpo@blackcell.io).",
-    "Az érintett a fenti tájékoztatást tudomásul vette, az adatkezelési tájékoztatót elolvasta, és az adatkezelő által biztosított technikai eszköz segítségével aláírásával hitelesítette.",
+    "Ez a dokumentum kizárólag oktatási és demonstrációs célra készült.",
+    "A Demo Vállalat fiktív szervezet. A bemutató nem képvisel valódi vállalatot, adatkezelőt vagy adatvédelmi tisztviselőt.",
+    "A demókörnyezetben megjelenő elfogadás és elektronikus aláírás kizárólag az alkalmazás funkcióit szemlélteti.",
+    "A látogató a bemutató céljára szolgáló tájékoztatót megismerte.",
   ],
 };
