@@ -1,0 +1,113 @@
+{
+  "realm": "guestregister-demo",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginWithEmailAllowed": false,
+  "roles": {
+    "client": {
+      "guestregister-demo": [
+        {
+          "name": "porta"
+        },
+        {
+          "name": "admin"
+        },
+        {
+          "name": "superadmin"
+        }
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "guestregister-demo",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:5173/*",
+        "http://localhost:5173/*",
+        "http://127.0.0.1:4173/*",
+        "http://localhost:4173/*"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+        "http://127.0.0.1:4173",
+        "http://localhost:4173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "+"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "email",
+        "basic"
+      ],
+      "protocolMappers": [
+        {
+          "name": "guestregister-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "guestregister-demo",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "demo.admin",
+      "firstName": "Anna",
+      "lastName": "Minta",
+      "email": "demo.admin@example.test",
+      "enabled": true,
+      "emailVerified": true,
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoAdmin123!",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "guestregister-demo": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "demo.porta",
+      "firstName": "Elek",
+      "lastName": "Teszt",
+      "email": "demo.porta@example.test",
+      "enabled": true,
+      "emailVerified": true,
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoPorta123!",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "guestregister-demo": [
+          "porta"
+        ]
+      }
+    }
+  ]
+}

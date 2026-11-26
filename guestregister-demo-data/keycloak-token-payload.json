@@ -1,0 +1,24 @@
+{
+  "exp": 1893459600,
+  "iat": 1893456000,
+  "jti": "00000000-0000-4000-8000-000000000002",
+  "iss": "http://localhost:8080/realms/guestregister-demo",
+  "aud": "guestregister-demo",
+  "sub": "00000000-0000-4000-8000-000000000001",
+  "typ": "Bearer",
+  "azp": "guestregister-demo",
+  "scope": "openid profile email",
+  "resource_access": {
+    "guestregister-demo": {
+      "roles": [
+        "admin"
+      ]
+    }
+  },
+  "preferred_username": "demo.admin",
+  "given_name": "Anna",
+  "family_name": "Minta",
+  "name": "Anna Minta",
+  "email": "demo.admin@example.test",
+  "email_verified": true
+}

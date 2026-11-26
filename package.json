@@ -1,0 +1,33 @@
+{
+  "name": "full-stack-template",
+  "version": "0.0.1",
+  "description": "Basic full-stack template for Nissin apps",
+  "repository": {
+    "type": "git",
+    "url": "https://git.nissin.hu/gaborcs/full-stack-template.git"
+  },
+  "license": "UNLICENSED",
+  "author": "Nissin Foods Kft",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "npm run start:dev -w=api & npm run dev -w=web-app & wait",
+    "build": "npm run build -w=api && npm run build -w=web-app",
+    "demo": "node scripts/demo.mjs start",
+    "demo:db": "node scripts/demo.mjs db",
+    "demo:db:stop": "node scripts/demo.mjs db-stop",
+    "demo:setup": "node scripts/demo.mjs setup",
+    "demo:test": "node scripts/demo-smoke.mjs"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "dependencies": {
+    "@fontsource-variable/material-symbols-rounded": "^5.3.2",
+    "@primevue/themes": "^4.5.4",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
+    "keycloak-js": "^26.2.4",
+    "pinia": "^4.0.3",
+    "vue-i18n": "^11.4.8"
+  }
+}

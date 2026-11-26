@@ -1,0 +1,19 @@
+name: guestregister-demo
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: guestregister_demo
+      POSTGRES_USER: guestregister_demo
+      POSTGRES_PASSWORD: guestregister_demo
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - demo-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guestregister_demo -d guestregister_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  demo-db:

@@ -1,0 +1,27 @@
+{
+  "frontend": {
+    "VITE_AUTH_URL": "http://localhost:8080",
+    "VITE_AUTH_REALM": "guestregister-demo",
+    "VITE_AUTH_CLIENT": "guestregister-demo"
+  },
+  "backend": {
+    "AUTH_ISSUER": "http://localhost:8080/realms/guestregister-demo",
+    "AUTH_CLIENT": "guestregister-demo"
+  },
+  "clientRoles": [
+    "porta",
+    "admin",
+    "superadmin"
+  ],
+  "exampleRoleAssignments": {
+    "demo.porta": [
+      "porta"
+    ],
+    "demo.admin": [
+      "admin"
+    ],
+    "demo.superadmin": [
+      "superadmin"
+    ]
+  }
+}

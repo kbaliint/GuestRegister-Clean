@@ -1,0 +1,29 @@
+services:
+  devcontainer:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    environment:
+      NODE_ENV: "development"
+    env_file:
+      - .env
+    volumes:
+      - ..:/workspace:cached
+      - /etc/ssl/certs:/etc/ssl/certs:ro
+    ports:
+      - "5173:5173"
+      - "3000:3000"
+
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: guestregister
+      POSTGRES_USER: guestregister
+      POSTGRES_PASSWORD: 10zen3romkarakter
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/18/docker
+
+volumes:
+  db-data:

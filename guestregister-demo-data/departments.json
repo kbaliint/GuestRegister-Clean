@@ -1,0 +1,68 @@
+{
+  "DepartmentList": [
+    {
+      "ID": 1,
+      "StateCode": "DEMO",
+      "TypeCode": "DEMO",
+      "IdFrom": 0,
+      "Code": "DEMO-HR",
+      "Name": "Demo Human Resources",
+      "Description": "Fictional department",
+      "ValidFrom": null,
+      "ValidTo": null,
+      "Address": null,
+      "Leader": null,
+      "Phone": null,
+      "MaxCount": null,
+      "Email": null
+    },
+    {
+      "ID": 2,
+      "StateCode": "DEMO",
+      "TypeCode": "DEMO",
+      "IdFrom": 0,
+      "Code": "DEMO-IT",
+      "Name": "Demo IT",
+      "Description": "Fictional department",
+      "ValidFrom": null,
+      "ValidTo": null,
+      "Address": null,
+      "Leader": null,
+      "Phone": null,
+      "MaxCount": null,
+      "Email": null
+    },
+    {
+      "ID": 3,
+      "StateCode": "DEMO",
+      "TypeCode": "DEMO",
+      "IdFrom": 0,
+      "Code": "DEMO-LOG",
+      "Name": "Demo Logistics",
+      "Description": "Fictional department",
+      "ValidFrom": null,
+      "ValidTo": null,
+      "Address": null,
+      "Leader": null,
+      "Phone": null,
+      "MaxCount": null,
+      "Email": null
+    },
+    {
+      "ID": 4,
+      "StateCode": "DEMO",
+      "TypeCode": "DEMO",
+      "IdFrom": 0,
+      "Code": "DEMO-QA",
+      "Name": "Demo Quality Assurance",
+      "Description": "Fictional department",
+      "ValidFrom": null,
+      "ValidTo": null,
+      "Address": null,
+      "Leader": null,
+      "Phone": null,
+      "MaxCount": null,
+      "Email": null
+    }
+  ]
+}

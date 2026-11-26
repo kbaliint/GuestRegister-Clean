@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@import "primeicons/primeicons.css";
+@import "@fontsource/sansation/300.css";
+@import "@fontsource/sansation/400.css";
+@import "@fontsource/sansation/700.css";
+@import "@fontsource-variable/material-symbols-rounded/full.css";
+
+@custom-variant dark (&:where(.theme-dark, .theme-dark *));
+
+body {
+  font-family: "Sansation";
+}
+
+html.theme-dark,
+html.theme-dark body,
+html.theme-dark #app,
+html.theme-dark .p-steppanels,
+html.theme-dark .p-steppanel,
+html.theme-dark .porta-step-panels,
+html.theme-dark .porta-step-panel,
+html.theme-dark .porta-selection-background {
+  background-color: var(--p-surface-950, #18181b) !important;
+}
+.material-symbols-outlined {
+  font-family: "Material Symbols Rounded Variable";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px; /* Preferred icon size */
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 200, "opsz" 40;
+}
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded Variable";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 200, "opsz" 40;
+}
+
+/* OrderList controls: top, one step up, one step down, bottom. */
+.content-order-list
+  .p-orderlist-controls
+  > .p-button:nth-of-type(1) {
+  order: 2;
+}
+
+.content-order-list
+  .p-orderlist-controls
+  > .p-button:nth-of-type(2) {
+  order: 1;
+}
+
+.content-order-list
+  .p-orderlist-controls
+  > .p-button:nth-of-type(3) {
+  order: 3;
+}
+
+.content-order-list
+  .p-orderlist-controls
+  > .p-button:nth-of-type(4) {
+  order: 4;
+}
+
+/* Dark red actions shared by the document editors and their dialogs. */
+.document-danger-button {
+  background: #8b2426 !important;
+  border-color: #8b2426 !important;
+  color: #fff !important;
+}
+.document-danger-button:not(:disabled):hover {
+  background: #701b1d !important;
+  border-color: #701b1d !important;
+}
