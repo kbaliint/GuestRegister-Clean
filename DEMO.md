@@ -1,37 +1,37 @@
-﻿## Gyors indÃ­tÃ¡s â€“ Windows
+## Gyors indítás – Windows
 
-Az alkalmazÃ¡s cÃ©ges hÃ¡lÃ³zati hozzÃ¡fÃ©rÃ©s nÃ©lkÃ¼l, helyi demÃ³kÃ¶rnyezetben futtathatÃ³. A vendÃ©g- Ã©s dolgozÃ³i adatok kitalÃ¡lt tesztadatok, a bejelentkezÃ©st helyi Keycloak biztosÃ­tja.
+Az alkalmazás céges hálózati hozzáférés nélkül, helyi demókörnyezetben futtatható. A vendég- és dolgozói adatok kitalált tesztadatok, a bejelentkezést helyi Keycloak biztosítja.
 
-### 1. SzÃ¼ksÃ©ges programok
+### 1. Szükséges programok
 
 - Node.js 24
-- Docker Desktop (elindÃ­tva, Linux-kontÃ©nerekkel)
-- Git a repÃ³k letÃ¶ltÃ©sÃ©hez
+- Docker Desktop (elindítva, Linux-konténerekkel)
+- Git a repók letöltéséhez
 
-### 2. A projekt letÃ¶ltÃ©se
+### 2. A projekt letöltése
 
-PowerShell-terminÃ¡lban:
+PowerShell-terminálban:
 
 ```powershell
 git clone https://github.com/kbaliint/GuestRegister-Clean.git
 cd GuestRegister-Clean
 ```
 
-A projekt tartalmazza a mÅ±kÃ¶dÃ©shez szÃ¼ksÃ©ges kitalÃ¡lt demÃ³adatokat is a guestregister-demo-data mappÃ¡ban, ezÃ©rt nincs szÃ¼ksÃ©g kÃ¼lÃ¶n repÃ³ letÃ¶ltÃ©sÃ©re.
+A projekt tartalmazza a működéshez szükséges kitalált demóadatokat is a guestregister-demo-data mappában, ezért nincs szükség külön repó letöltésére.
 
-### 3. FÃ¼ggÅ‘sÃ©gek telepÃ­tÃ©se
+### 3. Függőségek telepítése
 
 ```powershell
 npm ci
 ```
 
-### 4. Docker-adatbÃ¡zis elindÃ­tÃ¡sa
+### 4. Docker-adatbázis elindítása
 
 ```powershell
 docker compose -f compose.demo.yml up -d --wait
 ```
 
-### 5. AdatbÃ¡zis elÅ‘kÃ©szÃ­tÃ©se Ã©s alkalmazÃ¡s indÃ­tÃ¡sa
+### 5. Adatbázis előkészítése és alkalmazás indítása
 
 ```powershell
 $env:DEMO_DATABASE_URL = "postgresql://guestregister_demo:guestregister_demo@127.0.0.1:55432/guestregister_demo"
@@ -39,36 +39,36 @@ npm run demo:setup
 npm run demo
 ```
 
-MegjegyzÃ©s: Ha az 55432-es port foglalt, a compose.demo.yml fÃ¡jlban Ã©s a fenti adatbÃ¡zis-kapcsolati cÃ­mben is ugyanarra a mÃ¡sik szabad portra kell Ã¡tÃ¡llni (pÃ©ldÃ¡ul 55433-ra).
+Megjegyzés: Ha az 55432-es port foglalt, a compose.demo.yml fájlban és a fenti adatbázis-kapcsolati címben is ugyanarra a másik szabad portra kell átállni (például 55433-ra).
 
-### 6. AlkalmazÃ¡s megnyitÃ¡sa
+### 6. Alkalmazás megnyitása
 
-BÃ¶ngÃ©szÅ‘ben:
+Böngészőben:
 
 http://127.0.0.1:5173
 
-**TesztfelhasznÃ¡lÃ³k**
+**Tesztfelhasználók**
 
-| SzerepkÃ¶r | FelhasznÃ¡lÃ³nÃ©v | JelszÃ³ |
+| Szerepkör | Felhasználónév | Jelszó |
 |---|---|---|
 | Admin | `demo.admin` | `DemoAdmin123!` |
 | Porta | `demo.porta` | `DemoPorta123!` |
 
-Ezek kizÃ¡rÃ³lag helyi demÃ³felhasznÃ¡lÃ³k.
+Ezek kizárólag helyi demófelhasználók.
 
-A sikeres indÃ­tÃ¡s utÃ¡n kiprÃ³bÃ¡lhatÃ³ a vendÃ©gregisztrÃ¡ciÃ³, a portai belÃ©ptetÃ©s, a nyilatkozatok elfogadÃ¡sa, az elektronikus alÃ¡Ã­rÃ¡s Ã©s a PDF-generÃ¡lÃ¡s.
+A sikeres indítás után kipróbálható a vendégregisztráció, a portai beléptetés, a nyilatkozatok elfogadása, az elektronikus aláírás és a PDF-generálás.
 
-A rÃ©szletes konfigurÃ¡ciÃ³s, Keycloak- Ã©s hibakeresÃ©si informÃ¡ciÃ³k a dokumentum tovÃ¡bbi fejezeteiben talÃ¡lhatÃ³k.
+A részletes konfigurációs, Keycloak- és hibakeresési információk a dokumentum további fejezeteiben találhatók.
 
-## RÃ©szletes dokumentÃ¡ciÃ³
+## Részletes dokumentáció
 
-A demÃ³ cÃ©ges hÃ¡lÃ³zat nÃ©lkÃ¼l fut. A SIS-t a kitalÃ¡lt JSON-adatok helyettesÃ­tik, a belÃ©pÃ©st **valÃ³di, helyi Keycloak** vÃ©gzi Dockerben. Nincs e-mail-kÃ¼ldÃ©s vagy kÃ¡rtyaolvasÃ¡s.
+A demó céges hálózat nélkül fut. A SIS-t a kitalált JSON-adatok helyettesítik, a belépést **valódi, helyi Keycloak** végzi Dockerben. Nincs e-mail-küldés vagy kártyaolvasás.
 
-# AlternatÃ­v indÃ­tÃ¡s â€“ Windowsra telepÃ­tett PostgreSQL-lel
-Az alÃ¡bbi mÃ³dszer a Dockeres gyorsindÃ­tÃ¡s alternatÃ­vÃ¡ja, amely helyben telepÃ­tett PostgreSQL 18-at hasznÃ¡l. A kÃ©t adatbÃ¡zis-indÃ­tÃ¡si mÃ³dot nem szÃ¼ksÃ©ges egyszerre hasznÃ¡lni.
+# Alternatív indítás – Windowsra telepített PostgreSQL-lel
+Az alábbi módszer a Dockeres gyorsindítás alternatívája, amely helyben telepített PostgreSQL 18-at használ. A két adatbázis-indítási módot nem szükséges egyszerre használni.
 
-ElÅ‘feltÃ©tel: Node.js 24, PostgreSQL 18 Ã©s elindÃ­tott Docker Desktop (Linux kontÃ©nerek, mÅ±kÃ¶dÅ‘ Docker motor).
-A projekt gyÃ¶kerÃ©ben, elsÅ‘ alkalommal:
+Előfeltétel: Node.js 24, PostgreSQL 18 és elindított Docker Desktop (Linux konténerek, működő Docker motor).
+A projekt gyökerében, első alkalommal:
 
 ~~~powershell
 npm ci
@@ -77,84 +77,84 @@ npm run demo:setup
 npm run demo
 ~~~
 
-A mÃ¡r elÅ‘kÃ©szÃ­tett projektnÃ©l elÃ©g a Docker Desktop elindÃ­tÃ¡sa, majd:
+A már előkészített projektnél elég a Docker Desktop elindítása, majd:
 
 ~~~powershell
 npm run demo:db
 npm run demo
 ~~~
 
-MegnyitÃ¡s: http://127.0.0.1:5173. A bejelentkezÃ©s Ã¡tirÃ¡nyÃ­t a helyi Keycloakra (127.0.0.1:8080), utÃ¡na vissza az alkalmazÃ¡sba.
+Megnyitás: http://127.0.0.1:5173. A bejelentkezés átirányít a helyi Keycloakra (127.0.0.1:8080), utána vissza az alkalmazásba.
 
-| FiÃ³k | FelhasznÃ¡lÃ³nÃ©v | JelszÃ³ | HozzÃ¡fÃ©rÃ©s |
+| Fiók | Felhasználónév | Jelszó | Hozzáférés |
 | --- | --- | --- | --- |
-| Admin | demo.admin | DemoAdmin123! | RegisztrÃ¡ciÃ³, adminisztrÃ¡ciÃ³, porta |
+| Admin | demo.admin | DemoAdmin123! | Regisztráció, adminisztráció, porta |
 | Porta | demo.porta | DemoPorta123! | Csak portai folyamat |
 
-A szerepkÃ¶rt a Keycloakban beÃ¡llÃ­tott fiÃ³k hatÃ¡rozza meg. A backend is ellenÅ‘rzi a jogosultsÃ¡got. MÃ¡sik fiÃ³khoz a fejlÃ©c felhasznÃ¡lÃ³i menÃ¼jÃ©ben jelentkezz ki, majd lÃ©pj be a mÃ¡sik nÃ©vvel. Az oldalfrissÃ­tÃ©s a Keycloak munkamenetÃ©t hasznÃ¡lja; a backend ÃºjraindÃ­tÃ¡sa nem jelentkeztet ki.
+A szerepkört a Keycloakban beállított fiók határozza meg. A backend is ellenőrzi a jogosultságot. Másik fiókhoz a fejléc felhasználói menüjében jelentkezz ki, majd lépj be a másik névvel. Az oldalfrissítés a Keycloak munkamenetét használja; a backend újraindítása nem jelentkeztet ki.
 
-Az npm run demo automatikusan indÃ­tja a compose.keycloak.yml szolgÃ¡ltatÃ¡sÃ¡t, megvÃ¡rja a Keycloakot, buildeli a backendet Ã©s elindÃ­tja a frontendet. ElsÅ‘ alkalommal internet kell a kontÃ©ner letÃ¶ltÃ©sÃ©hez; utÃ¡na nem szÃ¼ksÃ©ges cÃ©ges kapcsolat. A frontend mentÃ©sre frissÃ¼l, backendmÃ³dosÃ­tÃ¡s utÃ¡n Ctrl+C Ã©s npm run demo szÃ¼ksÃ©ges.
+Az npm run demo automatikusan indítja a compose.keycloak.yml szolgáltatását, megvárja a Keycloakot, buildeli a backendet és elindítja a frontendet. Első alkalommal internet kell a konténer letöltéséhez; utána nem szükséges céges kapcsolat. A frontend mentésre frissül, backendmódosítás után Ctrl+C és npm run demo szükséges.
 
-Ha Docker engine / named pipe hibÃ¡t kapsz, fejezd be a Docker Desktop elsÅ‘ indÃ­tÃ¡sÃ¡t Ã©s vÃ¡rd meg az Engine running Ã¡llapotot. WSL-hiba esetÃ©n a Docker Ã¡ltal jelzett telepÃ­tÃ©si lÃ©pÃ©st kell elvÃ©gezni. Keycloak naplÃ³:
+Ha Docker engine / named pipe hibát kapsz, fejezd be a Docker Desktop első indítását és várd meg az Engine running állapotot. WSL-hiba esetén a Docker által jelzett telepítési lépést kell elvégezni. Keycloak napló:
 
 ~~~powershell
 docker compose -f compose.keycloak.yml logs --tail 100
 ~~~
 
-## Keycloak Ã©s leÃ¡llÃ­tÃ¡s
+## Keycloak és leállítás
 
-Helyi kezelÅ‘felÃ¼let: http://127.0.0.1:8080/admin (local-admin / LocalKeycloak123!). Ez kÃ¼lÃ¶n kezelÅ‘fiÃ³k, nem az alkalmazÃ¡s Admin felhasznÃ¡lÃ³ja. Realm Ã©s kliens: guestregister-demo.
+Helyi kezelőfelület: http://127.0.0.1:8080/admin (local-admin / LocalKeycloak123!). Ez külön kezelőfiók, nem az alkalmazás Admin felhasználója. Realm és kliens: guestregister-demo.
 
-A docker/keycloak/guestregister-demo-realm.json hozza lÃ©tre a szerepkÃ¶rÃ¶ket, a kÃ©t felhasznÃ¡lÃ³t Ã©s a bÃ¶ngÃ©szÅ‘s klienst. Authorization Code + PKCE S256 folyamatot hasznÃ¡l; a kÃ¶zvetlen jelszavas tokenkÃ©rÃ©s tiltott. A backend ellenÅ‘rzi az alÃ¡Ã­rÃ¡st, lejÃ¡ratot, kibocsÃ¡tÃ³t, klienst, audience-t Ã©s jogosultsÃ¡got. Keycloak mÃ³dban a korÃ¡bbi jelszÃ³ nÃ©lkÃ¼li /demo/session belÃ©pÃ©s tiltott.
+A docker/keycloak/guestregister-demo-realm.json hozza létre a szerepköröket, a két felhasználót és a böngészős klienst. Authorization Code + PKCE S256 folyamatot használ; a közvetlen jelszavas tokenkérés tiltott. A backend ellenőrzi az aláírást, lejáratot, kibocsátót, klienst, audience-t és jogosultságot. Keycloak módban a korábbi jelszó nélküli /demo/session belépés tiltott.
 
-A tesztjelszavak csak ehhez a loopback cÃ­men elÃ©rhetÅ‘ helyi demÃ³hoz valÃ³k. A Keycloak adatainak kÃ¼lÃ¶n Docker-kÃ¶tete van. Az import csak mÃ©g nem lÃ©tezÅ‘ realm esetÃ©n fut: a JSON kÃ©sÅ‘bbi Ã¡tÃ­rÃ¡sa nem Ã­rja felÃ¼l a mÃ¡r lÃ©trehozott felhasznÃ¡lÃ³kat; azokat a kezelÅ‘felÃ¼leten mÃ³dosÃ­thatod.
+A tesztjelszavak csak ehhez a loopback címen elérhető helyi demóhoz valók. A Keycloak adatainak külön Docker-kötete van. Az import csak még nem létező realm esetén fut: a JSON későbbi átírása nem írja felül a már létrehozott felhasználókat; azokat a kezelőfelületen módosíthatod.
 
-Ctrl+C leÃ¡llÃ­tja az alkalmazÃ¡st. A kÃ¼lÃ¶n szolgÃ¡ltatÃ¡sok leÃ¡llÃ­tÃ¡sa adatvesztÃ©s nÃ©lkÃ¼l:
+Ctrl+C leállítja az alkalmazást. A külön szolgáltatások leállítása adatvesztés nélkül:
 
 ~~~powershell
 docker compose -f compose.keycloak.yml stop
 npm run demo:db:stop
 ~~~
 
-## AdatbÃ¡zis Ã©s demÃ³adatok
+## Adatbázis és demóadatok
 
-A demo:db kÃ¼lÃ¶n PostgreSQL-klasztert hasznÃ¡l a .demo/postgres mappÃ¡ban, az 55432 porton. A meglÃ©vÅ‘ cÃ©ges/egyÃ©b adatbÃ¡zishoz nem nyÃºl. A PG_BIN felÃ¼lÃ­rhatja a PostgreSQL bin kÃ¶nyvtÃ¡rÃ¡t. AdatbÃ¡zis/felhasznÃ¡lÃ³/jelszÃ³: guestregister_demo.
+A demo:db külön PostgreSQL-klasztert használ a .demo/postgres mappában, az 55432 porton. A meglévő céges/egyéb adatbázishoz nem nyúl. A PG_BIN felülírhatja a PostgreSQL bin könyvtárát. Adatbázis/felhasználó/jelszó: guestregister_demo.
 
-A demo:setup futtatja a migrÃ¡ciÃ³kat Ã©s a demÃ³osztÃ¡lyok betÃ¶ltÃ©sÃ©t. Ãœres adatbÃ¡zisban betÃ¶lti a frontend magyar/angol adatkezelÃ©si tÃ¡jÃ©koztatÃ³jÃ¡t. A PDF nyilatkozataibÃ³l nem kÃ©szÃ­t kÃ¼lÃ¶n jelÃ¶lÅ‘nÃ©gyzeteket. A korÃ¡bbi demÃ³ Ã¡ltal lÃ©trehozott, vÃ¡ltozatlan PDF-mÃ¡solatokat archivÃ¡lja; a PDF eredeti szÃ¶vege Ã©s a korÃ¡bbi elfogadÃ¡sok megmaradnak. A nyilatkozati lÃ©pÃ©sben az adatkezelÃ©si elfogadÃ¡s marad kÃ¶telezÅ‘. MeglÃ©vÅ‘ szerkesztett tartalmat nem Ã­r felÃ¼l.
+A demo:setup futtatja a migrációkat és a demóosztályok betöltését. Üres adatbázisban betölti a frontend magyar/angol adatkezelési tájékoztatóját. A PDF nyilatkozataiból nem készít külön jelölőnégyzeteket. A korábbi demó által létrehozott, változatlan PDF-másolatokat archiválja; a PDF eredeti szövege és a korábbi elfogadások megmaradnak. A nyilatkozati lépésben az adatkezelési elfogadás marad kötelező. Meglévő szerkesztett tartalmat nem ír felül.
 
-Dockeres adatbÃ¡zis is hasznÃ¡lhatÃ³ a natÃ­v demo:db HELYETT: docker compose -f compose.demo.yml up -d --wait. A kÃ©t adatbÃ¡zist ne indÃ­tsd egyszerre ugyanazon az 55432 porton. A Keycloak ettÅ‘l fÃ¼ggetlen szolgÃ¡ltatÃ¡s.
+Dockeres adatbázis is használható a natív demo:db HELYETT: docker compose -f compose.demo.yml up -d --wait. A két adatbázist ne indítsd egyszerre ugyanazon az 55432 porton. A Keycloak ettől független szolgáltatás.
 
-A guestregister-demo-data/persons.json Ã©s departments.json adja a SIS-listÃ¡kat. A +00 helykitÃ¶ltÅ‘ telefonszÃ¡m hiÃ¡nyzÃ³ szÃ¡mkÃ©nt jelenik meg. A nyolc kitalÃ¡lt fogadÃ³ szemÃ©ly nÃ©gy osztÃ¡lyhoz tartozik, osztÃ¡lyonkÃ©nt kÃ©t fÅ‘vel: HR, IT, logisztika Ã©s minÅ‘sÃ©gbiztosÃ­tÃ¡s. A DEMO-HR/DEMO-IT/DEMO-LOG/DEMO-QA kÃ³dok kapcsoljÃ¡k Ã¶ssze a fogadÃ³kat a helyi osztÃ¡lyokkal. A vendÃ©g kivÃ¡lasztÃ¡sa utÃ¡n a nyilatkozat, alÃ¡Ã­rÃ¡s Ã©s PDF kÃ¶vetkezik, kÃ¡rtyaszÃ¡m nÃ©lkÃ¼l. A cÃ©ges dokumentumszÃ¶vegek megmaradnak. A .demo mappa nem kerÃ¼l Gitbe.
+A guestregister-demo-data/persons.json és departments.json adja a SIS-listákat. A +00 helykitöltő telefonszám hiányzó számként jelenik meg. A nyolc kitalált fogadó személy négy osztályhoz tartozik, osztályonként két fővel: HR, IT, logisztika és minőségbiztosítás. A DEMO-HR/DEMO-IT/DEMO-LOG/DEMO-QA kódok kapcsolják össze a fogadókat a helyi osztályokkal. A vendég kiválasztása után a nyilatkozat, aláírás és PDF következik, kártyaszám nélkül. A céges dokumentumszövegek megmaradnak. A .demo mappa nem kerül Gitbe.
 
-## KonfigurÃ¡ciÃ³ Ã©s korÃ¡bbi belÃ©pÃ©si mÃ³d
+## Konfiguráció és korábbi belépési mód
 
-| VÃ¡ltozÃ³ | JelentÃ©s |
+| Változó | Jelentés |
 | --- | --- |
-| DEMO_MODE=true | Backend: fiktÃ­v SIS, kÃ¡rtya Ã©s e-mail nÃ©lkÃ¼l, API jogosultsÃ¡gvÃ©delemmel |
-| VITE_DEMO_MODE=true | Frontend: demÃ³felÃ¼let |
-| AUTH_MODE=keycloak | Backend: valÃ³di alÃ¡Ã­rt token; egyÃ©bkÃ©nt a rÃ©gi demÃ³munkamenet |
-| VITE_AUTH_MODE=keycloak | Frontend: Keycloak; egyÃ©bkÃ©nt demÃ³ban a rÃ©gi fiÃ³kvÃ¡lasztÃ³ |
-| DEMO_AUTH_MODE | Az indÃ­tÃ³ mindkÃ©t oldali auth mÃ³dot beÃ¡llÃ­tja; alapÃ©rtÃ©k keycloak, alternatÃ­va mock |
-| DEMO_DATABASE_URL | SajÃ¡t loopback adatbÃ¡zis, kÃ¶telezÅ‘ _demo nÃ©vvÃ©gzÅ‘dÃ©ssel |
-| DEMO_API_PORT | API port, alapbÃ³l 3000 |
-| DEMO_DATA_DIR | AlternatÃ­v JSON-mintakÃ¶nyvtÃ¡r |
+| DEMO_MODE=true | Backend: fiktív SIS, kártya és e-mail nélkül, API jogosultságvédelemmel |
+| VITE_DEMO_MODE=true | Frontend: demófelület |
+| AUTH_MODE=keycloak | Backend: valódi aláírt token; egyébként a régi demómunkamenet |
+| VITE_AUTH_MODE=keycloak | Frontend: Keycloak; egyébként demóban a régi fiókválasztó |
+| DEMO_AUTH_MODE | Az indító mindkét oldali auth módot beállítja; alapérték keycloak, alternatíva mock |
+| DEMO_DATABASE_URL | Saját loopback adatbázis, kötelező _demo névvégződéssel |
+| DEMO_API_PORT | API port, alapból 3000 |
+| DEMO_DATA_DIR | Alternatív JSON-mintakönyvtár |
 
-A rÃ©gi, jelszÃ³ nÃ©lkÃ¼li fiÃ³kvÃ¡lasztÃ³ tovÃ¡bbra is hasznÃ¡lhatÃ³:
+A régi, jelszó nélküli fiókválasztó továbbra is használható:
 
 ~~~powershell
 $env:DEMO_AUTH_MODE = 'mock'
 npm run demo
 ~~~
 
-VisszatÃ©rÃ©s: Ctrl+C, Remove-Item Env:DEMO_AUTH_MODE, majd npm run demo. A mock mÃ³d a korÃ¡bbi keycloak-*.json profil- Ã©s tokenmintÃ¡kat hasznÃ¡lja; ezek nem valÃ³di tokenek Ã©s nem realm exportok.
+Visszatérés: Ctrl+C, Remove-Item Env:DEMO_AUTH_MODE, majd npm run demo. A mock mód a korábbi keycloak-*.json profil- és tokenmintákat használja; ezek nem valódi tokenek és nem realm exportok.
 
-NormÃ¡l/cÃ©ges indÃ­tÃ¡snÃ¡l ne Ã¡llÃ­tsd be a demÃ³vÃ¡ltozÃ³kat; a megszokott DATABASE_URL, SYS_API_* Ã©s AUTH_*/VITE_AUTH_* Ã©rtÃ©kek maradnak Ã©rvÃ©nyben. Az indÃ­tÃ³ sajÃ¡t helyi cÃ­meket hasznÃ¡l, nem veszi Ã¡t a cÃ©ges adatbÃ¡zis- vagy Keycloak-cÃ­met. NormÃ¡l build: npm run build; demÃ³ frontend build: npm run build:demo -w web-app.
+Normál/céges indításnál ne állítsd be a demóváltozókat; a megszokott DATABASE_URL, SYS_API_* és AUTH_*/VITE_AUTH_* értékek maradnak érvényben. Az indító saját helyi címeket használ, nem veszi át a céges adatbázis- vagy Keycloak-címet. Normál build: npm run build; demó frontend build: npm run build:demo -w web-app.
 
-## EllenÅ‘rzÃ©s
+## Ellenőrzés
 
-KÃ©zzel: Admin belÃ©pÃ©s â†’ vendÃ©g regisztrÃ¡lÃ¡sa â†’ kijelentkezÃ©s â†’ Porta belÃ©pÃ©s â†’ vendÃ©g kivÃ¡lasztÃ¡sa â†’ nyilatkozat â†’ alÃ¡Ã­rÃ¡s/PDF â†’ kilÃ©ptetÃ©s. PortÃ¡val a /admin cÃ­mnek a /porta oldalra kell irÃ¡nyÃ­tania. EllenÅ‘rizd az oldalfrissÃ­tÃ©st Ã©s a kijelentkezÃ©s utÃ¡ni Ãºj belÃ©pÃ©st is.
+Kézzel: Admin belépés → vendég regisztrálása → kijelentkezés → Porta belépés → vendég kiválasztása → nyilatkozat → aláírás/PDF → kiléptetés. Portával a /admin címnek a /porta oldalra kell irányítania. Ellenőrizd az oldalfrissítést és a kijelentkezés utáni új belépést is.
 
-Az npm run demo:test a teljes vendÃ©gfolyamatot, PDF-et Ã©s API-jogosultsÃ¡gokat ellenÅ‘rzi, Ã©s egy kitalÃ¡lt tesztlÃ¡togatÃ¡st hagy az adatbÃ¡zisban. Keycloak mÃ³dban a DEMO_ADMIN_TOKEN Ã©s DEMO_PORTA_TOKEN kÃ¶rnyezeti vÃ¡ltozÃ³kban friss, helyi bÃ¶ngÃ©szÅ‘s munkamenetbÅ‘l szÃ¡rmazÃ³ access token szÃ¼ksÃ©ges (ne mentsd Gitbe). Mock mÃ³dban DEMO_AUTH_MODE=mock mellett automatikusan belÃ©p Ã©s kijelentkezik. MÃ¡s API-porthoz DEMO_API_URL hasznÃ¡lhatÃ³.
+Az npm run demo:test a teljes vendégfolyamatot, PDF-et és API-jogosultságokat ellenőrzi, és egy kitalált tesztlátogatást hagy az adatbázisban. Keycloak módban a DEMO_ADMIN_TOKEN és DEMO_PORTA_TOKEN környezeti változókban friss, helyi böngészős munkamenetből származó access token szükséges (ne mentsd Gitbe). Mock módban DEMO_AUTH_MODE=mock mellett automatikusan belép és kijelentkezik. Más API-porthoz DEMO_API_URL használható.
 
 Backendtesztek:
 
@@ -162,11 +162,11 @@ Backendtesztek:
 node --experimental-vm-modules apps/api/node_modules/jest/bin/jest.js --config apps/api/package.json --runInBand
 ~~~
 
-A tesztek helyi JWKS szerverrel Ã©s valÃ³ban alÃ¡Ã­rt teszttokenekkel ellenÅ‘rzik a jogosultsÃ¡gokat, a lejÃ¡rt/hamis tokenek elutasÃ­tÃ¡sÃ¡t Ã©s a mock belÃ©pÃ©s tiltÃ¡sÃ¡t Keycloak mÃ³dban.
+A tesztek helyi JWKS szerverrel és valóban aláírt teszttokenekkel ellenőrzik a jogosultságokat, a lejárt/hamis tokenek elutasítását és a mock belépés tiltását Keycloak módban.
 
-A kontÃ©nerbeÃ¡llÃ­tÃ¡s alapja a [Keycloak hivatalos Docker ÃºtmutatÃ³ja](https://www.keycloak.org/getting-started/getting-started-docker) Ã©s [realm import dokumentÃ¡ciÃ³ja](https://www.keycloak.org/server/importExport).
+A konténerbeállítás alapja a [Keycloak hivatalos Docker útmutatója](https://www.keycloak.org/getting-started/getting-started-docker) és [realm import dokumentációja](https://www.keycloak.org/server/importExport).
 
-### HiÃ¡nyzÃ³ nÃ©v vagy 401 a Keycloak-belÃ©pÃ©s utÃ¡n
+### Hiányzó név vagy 401 a Keycloak-belépés után
 
-A kliens Default client scopes listÃ¡jÃ¡ban a basic scope is szÃ¼ksÃ©ges: ez biztosÃ­tja tÃ¶bbek kÃ¶zÃ¶tt a sub mezÅ‘t, amelyet az API kÃ¶telezÅ‘en ellenÅ‘riz. A javÃ­tott realm import mÃ¡r tartalmazza. KorÃ¡bban importÃ¡lt realm esetÃ©n a Keycloak kezelÅ‘felÃ¼letÃ©n: guestregister-demo realm â†’ Clients â†’ guestregister-demo â†’ Client scopes â†’ Add client scope â†’ basic â†’ Default. EzutÃ¡n frissÃ­tsd az alkalmazÃ¡st, hogy Ãºj tokent kapjon. A helyi demÃ³ a nevet Ã©s szerepkÃ¶rÃ¶ket a tokenbÅ‘l olvassa, nem igÃ©nyel hozzÃ¡fÃ©rÃ©st a Keycloak Account API-hoz.
+A kliens Default client scopes listájában a basic scope is szükséges: ez biztosítja többek között a sub mezőt, amelyet az API kötelezően ellenőriz. A javított realm import már tartalmazza. Korábban importált realm esetén a Keycloak kezelőfelületén: guestregister-demo realm → Clients → guestregister-demo → Client scopes → Add client scope → basic → Default. Ezután frissítsd az alkalmazást, hogy új tokent kapjon. A helyi demó a nevet és szerepköröket a tokenből olvassa, nem igényel hozzáférést a Keycloak Account API-hoz.
 
