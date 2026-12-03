@@ -24,7 +24,6 @@ A demó céges hálózat nélkül futtatható. A fogadó személyek és osztály
 adatai kitalált mintaadatok, a bejelentkezést helyi Keycloak,
 az adatok tárolását PostgreSQL biztosítja.
 
-Az e-mail-küldés és a kártyaolvasás a demóban ki van kapcsolva.
 
 ## Technológiák
 
