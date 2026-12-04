@@ -49,6 +49,13 @@ const organizationCodes: Record<string, string> = {
   '212': 'PRODUCTION', '213': 'PRODUCTION', '214': 'PRODUCTION',
 };
 
+const demoOrganizationCodes: Record<string, string> = {
+  'DEMO-IT': 'IT',
+  'DEMO-HR': 'HR',
+  'DEMO-LOG': 'SCM',
+  'DEMO-QA': 'QA_QC',
+};
+
 export function findHostDepartmentId(
   person: Person | null,
   departments: Department[],
@@ -57,7 +64,9 @@ export function findHostDepartmentId(
   if (person?.DepID == null) return null;
   const department = departments.find(item => item.ID === person.DepID);
   if (!department) return null;
-  const code = isDemo ? department.Code : organizationCodes[department.Code];
+  const code = isDemo
+  ? demoOrganizationCodes[department.Code]
+  : organizationCodes[department.Code];
   if (!code) return null;
   const matches = hostDepartments.filter(item => item.organizationCode === code);
   return matches.length === 1 ? matches[0]!.id : null;

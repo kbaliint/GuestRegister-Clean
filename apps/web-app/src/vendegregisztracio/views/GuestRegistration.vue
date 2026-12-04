@@ -16,6 +16,7 @@ import {
 import { computed, onMounted, ref, watch } from "vue";
 import { HTTPError } from "ky";
 import InputChips from "primevue/inputchips";
+import { isDemo } from "../../shared/demo";
 
 import { api } from "../../shared/utils/api";
 import type {
@@ -37,7 +38,11 @@ const sysApiStore = useSysApiStore();
 
 function selectHostPerson(person: Person | null) {
   selectedHostPerson.value = person;
-  form.value.phoneNumber = person?.Phone?.trim() ?? "";
+  form.value.phoneNumber = person
+    ? isDemo
+      ? "+36 20 000 0000"
+      : (person.Phone?.trim() ?? "")
+    : "";
 }
 const visitPurposes = ref<VisitPurpose[]>([]);
 const hostDepartments = ref<HostDepartment[]>([]);
