@@ -7,9 +7,19 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.enableCors(process.env.DEMO_MODE === 'true'
-    ? { origin: ['http://127.0.0.1:5173', 'http://localhost:5173', 'http://127.0.0.1:4173', 'http://localhost:4173'] }
-    : undefined);
+  
+const allowedOrigins = [
+  'http://127.0.0.1:5173',
+  'http://localhost:5173',
+  'http://127.0.0.1:4173',
+  'http://localhost:4173',
+  process.env.FRONTEND_URL,
+].filter((origin): origin is string => Boolean(origin));
+
+app.enableCors({
+  origin: allowedOrigins,
+});
+
   app.use('/guest-visits/:id/pdf', raw({ type: 'application/pdf', limit: '10mb' }));
 
   app.useGlobalPipes(
@@ -20,7 +30,7 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000, process.env.DEMO_MODE === 'true' ? '127.0.0.1' : '0.0.0.0');
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }
 
 void bootstrap();
